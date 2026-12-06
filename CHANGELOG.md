@@ -35,6 +35,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Direct tests of presentation-form folding for lam-alef and beh, with unchanged plain text and digits (#318).
 
 ### Fixed
+- Remove Arabic Extended-A combining marks U+08D3–U+08E1 and U+08E3–U+08FF while preserving neighboring letters and U+08E2 (#226).
 - `DialectClassifier.load()` rejects a model whose `priors` keys differ from its `counts` keys with `ValueError` ("not a valid saved DialectClassifier model"), instead of loading it and failing later in `predict()` with `KeyError`.
 
 ### Changed

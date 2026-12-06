@@ -33,6 +33,23 @@ def test_strip_diacritics():
     assert strip_diacritics("كـــتاب") == "كتاب"
 
 
+@pytest.mark.parametrize("mark", [
+    "\u08d3", "\u08e1", "\u08e3", "\u08f0", "\u08f1", "\u08ff",
+])
+def test_strip_diacritics_extended_a_marks(mark):
+    text = "ب" + mark
+    assert strip_diacritics(text) == "ب"
+    assert normalize(text) == "ب"
+    assert normalize(text, diacritics=False) == text
+
+
+@pytest.mark.parametrize("neighbor", ["\u08a0", "\u08b4", "\u08e2"])
+def test_strip_diacritics_extended_a_marks_preserve_neighbors(neighbor):
+    text = "ب" + neighbor
+    assert strip_diacritics(text) == text
+    assert normalize(text) == text
+
+
 @pytest.mark.parametrize("text,expected", [
     ("أحمد", "احمد"),
     ("إيمان", "ايمان"),
